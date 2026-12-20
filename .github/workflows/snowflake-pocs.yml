@@ -1,19 +1,26 @@
-name: CI
+name: snowflake-pocs
 
 on:
   push:
     branches: [main]
+    paths: ['snowflake-pocs/**', '.github/workflows/snowflake-pocs.yml']
   pull_request:
+    paths: ['snowflake-pocs/**', '.github/workflows/snowflake-pocs.yml']
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: snowflake-pocs
+
 jobs:
   checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install duckdb sqlfluff
